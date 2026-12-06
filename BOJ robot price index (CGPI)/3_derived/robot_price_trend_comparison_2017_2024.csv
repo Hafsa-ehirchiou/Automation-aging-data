@@ -1,0 +1,11 @@
+measure,source,quality_adjusted,loggrowth_pct_per_yr_2017_2024,minus_labor_cost_growth_3.9,loggrowth_2014_2025,note
+"JARA export unit value excl. mounting (yen, not quality-adjusted)",JARA,no,2.5,,0.61,
+JARA export unit value in won,JARA x ECOS FX,no,0.88,-3.02,0.19,"labor cost growth 3.9%/yr = SBA labor cost per regular worker, manufacturing, 2017-2024"
+BOJ export price index robots (yen),BOJ PRCG20_2400450026,yes,0.75,,0.14,
+BOJ export price index robots in won,BOJ x ECOS FX,yes,-0.87,-4.77,-0.29,"labor cost growth 3.9%/yr = SBA labor cost per regular worker, manufacturing, 2017-2024"
+BOJ domestic PPI robots excl. tax (yen),BOJ PRCG20_1201350029,yes,0.34,,0.27,
+BOJ domestic PPI all commodities excl. tax,BOJ PRCG20_1200000000,n/a,2.95,,1.76,
+"BOK PPI industrial robots (won, domestic)",ECOS 404Y014/311253AA,yes,-0.94,-4.84,-0.85,"labor cost growth 3.9%/yr = SBA labor cost per regular worker, manufacturing, 2017-2024"
+BOK import price industrial robots (won),ECOS 401Y015/311253AA/W,yes,3.84,-0.06,3.46,"labor cost growth 3.9%/yr = SBA labor cost per regular worker, manufacturing, 2017-2024"
+BOK import price industrial robots (contract currency),ECOS 401Y015/311253AA/C,yes,1.42,,0.99,
+Korea CPI,ECOS 901Y009/0,n/a,2.23,,1.94,
