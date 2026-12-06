@@ -12,7 +12,7 @@ Python 3 with numpy, scipy and pandas (`pip install numpy scipy pandas`).
 | Growth after adoption vs non-users (value added per worker, sales, employment) | `adoption_check.py` | `python adoption_check.py data_raw` |
 | Model: calibration, four runs, offset share S for σ = 1.5, 2, 3 | `model.py` + `run_steady_states.py` | `python run_steady_states.py` (a few minutes) |
 
-`data_raw` = a folder holding only the eight MDIS yearly CSV files (2017–2024). **Never share or upload these files.**
+`data_raw` = a folder holding only the eight MDIS yearly CSV files (2017–2024).
 
 ## Public data included
 - `kosis_population_projection_5yr_medium_2022_2072.csv`: KOSIS DT_1BPA001
