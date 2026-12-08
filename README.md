@@ -18,7 +18,7 @@ There is one folder per data source. Most folders follow the same layout:
 | `README - … .docx / .pdf` | Our notes on the source: where and when it was collected, variables, units, limits, first results |
 
 The folder READMEs are the place to look for details. Most are written in
-Korean; the JARA one is in English.
+Korean.
 
 ## Robot prices, shipments and trade
 
