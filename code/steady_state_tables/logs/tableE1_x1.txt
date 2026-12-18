@@ -1,0 +1,13 @@
+eps=10 sigma=2 x1 gamma=0.476 rent -0.0%/yr: without robots -11.65, contribution -0.03, no aging +0.00, robots/worker 2040 0.083, gain at adoption 2.3%, solved=True
+eps=10 sigma=2 x1 gamma=0.476 rent -3.0%/yr: without robots -11.65, contribution +0.46, no aging +0.53, robots/worker 2040 0.240, gain at adoption 3.0%, solved=True
+eps=10 sigma=2 x1 gamma=0.477 rent -4.8%/yr: without robots -11.64, contribution +1.13, no aging +1.25, robots/worker 2040 0.469, gain at adoption 3.5%, solved=True
+eps=10 sigma=1.5 x1 gamma=0.477 rent -0.0%/yr: without robots -11.64, contribution -0.05, no aging +0.00, robots/worker 2040 0.083, gain at adoption 4.6%, solved=True
+eps=10 sigma=1.5 x1 gamma=0.477 rent -3.0%/yr: without robots -11.63, contribution +0.25, no aging +0.33, robots/worker 2040 0.180, gain at adoption 6.0%, solved=True
+eps=10 sigma=1.5 x1 gamma=0.478 rent -4.8%/yr: without robots -11.62, contribution +0.59, no aging +0.70, robots/worker 2040 0.293, gain at adoption 7.0%, solved=True
+eps=10 sigma=1.25 x1 gamma=0.478 rent -0.0%/yr: without robots -11.61, contribution -0.07, no aging +0.00, robots/worker 2040 0.084, gain at adoption 9.1%, solved=True
+eps=10 sigma=1.25 x1 gamma=0.479 rent -3.0%/yr: without robots -11.60, contribution +0.14, no aging +0.25, robots/worker 2040 0.157, gain at adoption 11.8%, solved=True
+eps=10 sigma=1.25 x1 gamma=0.479 rent -4.8%/yr: without robots -11.59, contribution +0.37, no aging +0.50, robots/worker 2040 0.232, gain at adoption 13.8%, solved=True
+eps=10 sigma=3 x1 gamma=0.476 rent -0.0%/yr: without robots -11.66, contribution -0.02, no aging -0.00, robots/worker 2040 0.084, gain at adoption 1.2%, solved=True
+eps=10 sigma=3 x1 gamma=0.476 rent -3.0%/yr: without robots -11.66, contribution +1.04, no aging +1.13, robots/worker 2040 0.429, gain at adoption 1.5%, solved=True
+eps=10 sigma=3 x1 gamma=0.476 rent -4.8%/yr: without robots -11.66, contribution +3.21, no aging +3.41, robots/worker 2040 1.211, gain at adoption 1.8%, solved=True
+done in 206 s

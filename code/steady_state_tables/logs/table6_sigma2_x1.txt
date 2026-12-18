@@ -1,0 +1,16 @@
+  rent -0%/yr: share offset -0.003
+  rent -1%/yr: share offset 0.006
+  rent -2%/yr: share offset 0.020
+  rent -3%/yr: share offset 0.039
+  rent -4%/yr: share offset 0.067
+  rent -5%/yr: share offset 0.106
+  rent -6%/yr: share offset 0.162
+  rent -7%/yr: share offset 0.241
+  rent -8%/yr: share offset 0.355
+  rent -9%/yr: share offset 0.518
+  rent -10%/yr: share offset 0.756
+  rent -11%/yr: share offset 1.103
+sigma=2 x1: offset 25% needs the rent to fall 7.1% a year; robots per worker in 2040: 1.2
+sigma=2 x1: offset 50% needs the rent to fall 8.9% a year; robots per worker in 2040: 2.5
+sigma=2 x1: offset 100% needs the rent to fall 10.7% a year; robots per worker in 2040: 5.7
+done in 188 s

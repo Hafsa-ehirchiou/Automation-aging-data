@@ -1,6 +1,8 @@
 import numpy as np,pandas as pd,matplotlib
 matplotlib.use('Agg');import matplotlib.pyplot as plt
-OUT='/home/claude/work/epsmemo/fig'
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+OUT='fig'; os.makedirs(OUT,exist_ok=True)
 INK,MUTED,GRID,RULE='#1F2328','#5B6168','#E3E6EA','#C9CDD2';BLUE,GRAY,AMBER='#1F5FAD','#9AA0A8','#C9822B'
 plt.rcParams.update({'font.family':'Noto Sans CJK KR','axes.unicode_minus':False,'font.size':9})
 def style(ax,ygrid=True):

@@ -1,4 +1,5 @@
-import pandas as pd,numpy as np,json
+import pandas as pd,numpy as np,json,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # reads the panel written by build_panel.py in this folder
 w=pd.read_csv('kosis_PAYN32_PAYN42_mfg_wages_edu_sex_age_2009_2025_long.csv')
 AGES=['20 ~ 24','25 ~ 29','30 ~ 34','35 ~ 39','40 ~ 44','45 ~ 49','50 ~ 54','55 ~ 59','60세 ~']
 EDU=['중졸이하','고졸','전문대졸','대졸이상']

@@ -1,5 +1,6 @@
-import csv,io,sys,pandas as pd
-D="/mnt/user-data/uploads/03_Topics in Macroeconomics (화456)/그룹프로젝트_자동화와고령화/Topics in Macro shared folder/DATA/MOEL wages by age (KOSIS)/1_raw/"
+import csv,io,os,sys,pandas as pd
+os.chdir(os.path.dirname(os.path.abspath(__file__)))   # run from any folder; outputs are written next to this script
+D="../../1_raw/"   # raw KOSIS downloads (tables PAYN32 and PAYN42)
 files={"PAYN32":D+"산업_학력_연령계층_성별_임금_및_근로조건_20261129110541.csv","PAYN42":D+"산업_학력_연령계층_성별_임금_및_근로조건_20261129110452.csv"}
 out=[]
 for tbl,f in files.items():
