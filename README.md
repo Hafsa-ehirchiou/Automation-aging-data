@@ -43,16 +43,22 @@ Korean.
 
 ## Code
 
-The folder `code` contains the Python scripts that produce all the results.
-`code/README.md` lists which script gives which result.
+The folder `code` contains the Python scripts that produce all the results in the final
+paper (18 December 2026). `code/README.md` lists which script gives which result, and
+`code/run_all.sh` runs them all. Inputs the model needs are in `data`; the output of a
+clean check run is in `expected_output`.
 
 | Script | What it does |
 |---|---|
 | `aging_labor_supply.py` | Population and manufacturing labor supply by age group, projected to 2040 |
-| `robot_panel.py` | Firm panel of robot users: adoption, transitions, productivity decomposition |
-| `adoption_check.py` | Growth of adopting firms compared with non-users |
-| `model.py`, `run_steady_states.py` | Model calibration and steady-state runs |
+| `sba_final.py` | Firm evidence: robot shares, FHK decomposition (real values), growth after adoption |
+| `robot_panel.py` | Year-to-year transitions and the raw-answer, nominal decomposition (Appendix A) |
+| `aging_robots.py`, `run_ces.py` | Model with CES between younger and older workers: calibration, transition paths, scenarios A-D |
+| `run_breakeven_ces.py` | Yearly fall in the robot rent needed to offset a share of the loss (Table 6) |
+| `elast_ces.py`, `collect_ces.py` | Response of robots to their price (Section 4.5); table of all model runs |
 
+Updated 18 December 2026: an earlier version of this folder (6 November 2026) was uploaded
+by mistake. It is kept in `code/superseded_2026-11-06` and is not used for the paper.
 
 ## Terms of use
 

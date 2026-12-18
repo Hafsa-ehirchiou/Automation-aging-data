@@ -1,32 +1,60 @@
 # Code for all results: Can automation offset aging?
 
-Python 3 with numpy, scipy and pandas (`pip install numpy scipy pandas`).
+Updated 18 December 2026. This folder now holds the code behind the final paper
+(18 December 2026). The earlier version of this folder (6 November 2026: Cobb-Douglas
+between younger and older workers, placeholder parameters, calibration to a 22.5 percent
+gain at adoption) was uploaded by mistake. It is kept in `superseded_2026-11-06/` for the
+record and is not used for any result in the paper.
+
+Python 3 with numpy, scipy, pandas (`pip install numpy scipy pandas`).
+`bash run_all.sh <folder with the eight MDIS CSV files>` runs everything. The MDIS files are
+in `../MIDS/` (two zip files); rename the yearly CSV files `2017.csv` ... `2024.csv`.
+Model results are written to `../data/results/`.
 
 ## Which script gives which result
 
-| Result | Script | How to run |
+| Result in the paper | Script | Command |
 |---|---|---|
-| Population 15–54 and 55+; manufacturing employment rates by age; younger (M) and older (O) workers to 2040; −3% / −14% / −20% / +3%; the 12% gap | `aging_labor_supply.py` | `python aging_labor_supply.py` |
-| Robot users per year; transition table (new, stop, continuing, non-users); decomposition by robot group (all firms) | `robot_panel.py` | `python robot_panel.py data_raw` |
-| Decomposition without the two largest firms | `robot_panel.py` (functions `fhk_by_status`, `summarize`, on the sample without firms that ever exceed 50,000 employees) | see note below |
-| Growth after adoption vs non-users (value added per worker, sales, employment) | `adoption_check.py` | `python adoption_check.py data_raw` |
-| Model: calibration, four runs, offset share S for σ = 1.5, 2, 3 | `model.py` + `run_steady_states.py` | `python run_steady_states.py` (a few minutes) |
+| Table 1, Section 2.1 (workforce to 2040, employment rates) | `aging_labor_supply.py` | `python aging_labor_supply.py` |
+| Tables 4 and A1, Figure 1, Section 5.1 (robot shares, FHK decomposition, growth after adoption, five-year stopping) | `sba_final.py` | `python sba_final.py <MDIS folder> ../data/bok_va_deflators_mfg_2017_2024.csv ../data/results/firm` |
+| Table A2 and the raw-answer, nominal decomposition in Appendix A | `robot_panel.py` | `python robot_panel.py <MDIS folder>` |
+| Section 2.7, Table C1 (elasticity between younger and older workers) | `../MOEL wages by age (KOSIS)/3_derived/code_eps_2026-11-29/estimate.py` | see that folder |
+| Model: Table 3, Table 5, Table E1, Section 5.2-5.3, Figure E1 | `aging_robots.py` (model, calibration, transition paths) + `run_ces.py` | `python run_ces.py eps sigma lam target decline`, e.g. `python run_ces.py 10 2 1 ratio 0.048` (reference case) |
+| Table E2 | `run_ces.py` | `python run_ces.py 5 2 1 ratio 0.048`; `python run_ces.py 10 2 1 share 0.048`; `python run_ces.py 1 2 1 fixed 0.048` (and `0.03`) |
+| Section 4.5 (response of robots to their price) | `elast_ces.py` | `python elast_ces.py 10` (after the `run_ces.py ... 0.03` runs) |
+| Table 6, Figure 2 (yearly fall needed to offset 25/50/100 percent) | `run_breakeven_ces.py` | `python run_breakeven_ces.py sigma lam 10 ratio` |
+| Collect all model runs in one table | `collect_ces.py` | `python collect_ces.py` |
 
-`data_raw` = a folder holding only the eight MDIS yearly CSV files (2017–2024).
+Arguments of `run_ces.py`: `eps` = elasticity between younger and older workers; `sigma` =
+elasticity between robots and younger workers; `lam` = installation cost multiple (1 or 3);
+`target` = how gamma is set (`ratio`: wage of workers 55+ relative to under 55 = 1.007,
+reference; `share`: 55+ share of the wage bill = 0.212; `fixed`: gamma = 0.22);
+`decline` = yearly fall of the robot rent relative to wages, 2025-2040 (0.03 or 0.048).
+Each run solves the constant-rent case and the falling-rent case, the four scenarios A-D
+(30 periods), and writes `ces_<tag>.json` and `paths_<tag>.csv`.
+In the JSON, `recovered` is the robot contribution and `induced` is (D - C) - (B - A),
+both in log points.
 
-## Public data included
-- `kosis_population_projection_5yr_medium_2022_2072.csv`: KOSIS DT_1BPA001
-- `lfs_2024H1_employment_by_age_mfg.csv`: KOSIS DT_1ES3B27S, manufacturing row
+Inputs: `../data/model_labor_supply_M_O_2022_2072.csv` (written by `aging_labor_supply.py`),
+robot price, labor cost and IFR stock in `run_calibration_inputs.py`, and the Bank of Korea
+value-added deflators in `../data/bok_va_deflators_mfg_2017_2024.csv`.
 
-## Decomposition without the two largest firms
-In Python, from this folder:
-```python
-from robot_panel import load, manufacturing, fhk_by_status, summarize
-m = manufacturing(load("data_raw"))
-giants = m.groupby("firm").emp.max().loc[lambda s: s > 50000].index
-print(summarize(fhk_by_status(m[~m.firm.isin(giants)], "phi")))
-```
+## Check run, 18 December 2026
 
-## Notes
-- Value added is nominal for now; dividing by the producer price index is the next change.
-- Model parameters γ = 0.22 and α = 0.5 are placeholders (see `Params` in `model.py`).
+`../expected_output/` holds the output of a clean run of this code:
+
+| Quantity | Paper | This code |
+|---|---|---|
+| Loss without robots (eps = 10) | -11.67 | -11.670 |
+| Robot contribution, constant rent / 3% / 4.8% (sigma = 2, x1) | -0.03 / +0.46 / +1.13 | -0.033 / +0.455 / +1.127 |
+| Robot contribution, sigma = 3, x3, 4.8% | +10.68 | +10.678 |
+| Adoption induced by aging, reference, constant / 3% / 4.8% | -0.04 / -0.10 / -0.17 | -0.044 / -0.103 / -0.168 |
+| Table 4 (non-users, continuing, new adopters, stopped, entering, leaving) | +29.4, +17.6, -9.5, -6.6, -16.5, +9.1 | +29.40, +17.64, -9.49, -6.55, -16.51, +9.13 |
+| Sales gap after adoption, k = 0..3 (log points) | -2.1 to +0.6 | -1.19, -2.11, +0.61, -0.19 |
+
+Small differences from the rounded values in the paper: in Table 3 the code gives
+f = 0.927 (paper 0.94), alpha = 0.033 and kappa_a = 10.0 on the 4.8 percent path
+(paper 0.034 and 10.2), and kappa_a = 6.6 with a constant rent (paper 6.7). In Table 5 the
+code gives 0.467 robots per worker and 14.0 percent adoption in 2040 (paper 0.469 and
+13.9 percent). The values from this code are the ones behind the reported
+results; the differences do not change any other number in the paper.
